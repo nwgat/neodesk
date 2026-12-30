@@ -48,7 +48,7 @@
 	} = $props();
 
 	const uid = $props.id();
-	const PORTS: Record<RemoteProtocol, number> = { rdp: 3389, vnc: 5900 };
+	const PORTS: Record<RemoteProtocol, number> = { rdp: 3389, vnc: 5900, spice: 5900 };
 
 	function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
 		return allowed.includes(value as T) ? (value as T) : fallback;
@@ -56,7 +56,7 @@
 
 	const start = untrack(() => {
 		const d = device;
-		const protocol = pick<RemoteProtocol>(d?.remote_protocol, ['rdp', 'vnc'], 'rdp');
+		const protocol = pick<RemoteProtocol>(d?.remote_protocol, ['rdp', 'vnc', 'spice'], 'rdp');
 		return {
 			name: String(d?.name || d?.display_name || ''),
 			protocol,
@@ -190,7 +190,7 @@
 	onclose={() => settle(null)}
 >
 	<form id={form.id} onsubmit={form.onsubmit} novalidate>
-		{#if ready && !ready.guacd}
+		{#if ready && !ready.guacd && form.values.protocol !== 'spice'}
 			<Notice
 				class="ready-notice"
 				tone="warning"
@@ -214,7 +214,7 @@
 				label={tf('devices.remote_protocol', 'Technology')}
 				hint={tf(
 					'devices.remote_protocol_hint',
-					'RDP for Windows computers, VNC for most Linux and macOS screens.'
+					'RDP for Windows computers, VNC for most Linux and macOS screens, SPICE for QEMU/KVM virtual machines.'
 				)}
 			>
 				{#snippet children(f)}
@@ -223,7 +223,8 @@
 						width="medium"
 						options={[
 							{ value: 'rdp', label: 'RDP' },
-							{ value: 'vnc', label: 'VNC' }
+							{ value: 'vnc', label: 'VNC' },
+							{ value: 'spice', label: 'SPICE' }
 						]}
 						bind:value={form.values.protocol}
 						onchange={onProtocol}
@@ -251,7 +252,7 @@
 			<Field
 				id="{uid}-port"
 				label={tf('devices.remote_port', 'Port')}
-				hint={tf('devices.remote_port_hint', 'RDP usually uses 3389, VNC 5900.')}
+				hint={tf('devices.remote_port_hint', 'RDP usually uses 3389, VNC 5900, SPICE 5900 (or 5901 for TLS).')}
 				error={form.errors.port}
 			>
 				{#snippet children(f)}

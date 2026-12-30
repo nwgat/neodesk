@@ -326,7 +326,7 @@ export function createClient(
 				? clients?.mesh
 				: transport === 'cdap'
 					? clients?.cdap
-					: transport === 'rdp' || transport === 'vnc'
+					: transport === 'rdp' || transport === 'vnc' || transport === 'spice'
 						? clients?.target
 						: clients?.rd;
 	if (!Ctor) throw new Error('Remote client not loaded');

@@ -50,6 +50,12 @@
     "vnc": {
       "status": "blocked",
       "reason": "The LibVNCServer dependency is GPL-2.0 and does not satisfy the NeoDesk permissive-license policy."
+    },
+    "spice": {
+      "status": "built-in-pure-go",
+      "implementation": "neodesk-server/internal/spice (vendored from github.com/Shells-com/spice@efe943549e7ba1bec3a9a3e5639e82f1b4a24ed9, audio/CGO omitted)",
+      "license": "MIT",
+      "uses_guacd": false
     }
   },
   "runtime_artifact": {

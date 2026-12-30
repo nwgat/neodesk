@@ -1,0 +1,15 @@
+This directory vendors the pure-Go core of github.com/Shells-com/spice.
+
+Upstream repository: https://github.com/Shells-com/spice
+Upstream commit:     efe943549e7ba1bec3a9a3e5639e82f1b4a24ed9
+License:             MIT (see LICENSE in this directory)
+
+Local modifications:
+- Omitted ch-playback.go, ch-record.go, and timebuffer.go to avoid CGO
+  dependencies (portaudio, opus) so neodesk-server continues to build with
+  CGO_ENABLED=0.
+- Removed playback/record channel setup and mute methods from client.go.
+- Tracked display, inputs, cursor, and webdav channel handles in client.go
+  and added (*Client).Close() for session cleanup.
+- Rewrote the internal quic import path to
+  github.com/neodeskapp/neodesk/neodesk-server/internal/spice/quic.

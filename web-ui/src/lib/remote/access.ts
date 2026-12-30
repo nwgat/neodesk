@@ -31,7 +31,7 @@ export function isDeviceId(id: unknown): id is string {
 
 export function transportOf(caps: ViewerCapabilities | null | undefined): Transport {
 	const t = String(caps?.transport ?? 'rd').toLowerCase();
-	if (t === 'mesh' || t === 'cdap' || t === 'rdp' || t === 'vnc') return t;
+	if (t === 'mesh' || t === 'cdap' || t === 'rdp' || t === 'vnc' || t === 'spice') return t;
 	return 'rd';
 }
 

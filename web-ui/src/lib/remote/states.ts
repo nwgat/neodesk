@@ -18,7 +18,7 @@ export const SLOW_AFTER_MS = 8000;
 
 export type View = 'connecting' | 'password' | 'tfa' | 'failed' | 'ended' | 'streaming';
 
-export type Transport = 'rd' | 'cdap' | 'mesh' | 'rdp' | 'vnc';
+export type Transport = 'rd' | 'cdap' | 'mesh' | 'rdp' | 'vnc' | 'spice';
 
 export function isStep(id: unknown): id is StepId {
 	return typeof id === 'string' && (STEP_IDS as readonly string[]).includes(id);
