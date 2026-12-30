@@ -39,13 +39,13 @@ type Peer struct {
 	HeartbeatSeq int64       `json:"-"`                        // internal heartbeat counter
 }
 
-// RemoteTarget represents a manually configured RDP or VNC endpoint.
+// RemoteTarget represents a manually configured RDP, VNC, or SPICE endpoint.
 // Credentials are stored encrypted and are never included in JSON responses.
 type RemoteTarget struct {
 	ID                   string      `json:"id"`
 	OrgID                string      `json:"org_id,omitempty"`
 	Name                 string      `json:"name"`
-	Protocol             string      `json:"protocol"` // rdp or vnc
+	Protocol             string      `json:"protocol"` // rdp, vnc, or spice
 	Platform             string      `json:"platform,omitempty"`
 	Host                 string      `json:"host"`
 	Port                 int         `json:"port"`

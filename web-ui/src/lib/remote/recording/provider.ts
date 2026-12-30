@@ -67,7 +67,7 @@ function failed(session: TapSession) {
 	};
 }
 
-function kindOf(session: TapSession): 'screen' | 'rdp' | 'vnc' | 'mesh' | 'terminal' {
+function kindOf(session: TapSession): 'screen' | 'rdp' | 'vnc' | 'spice' | 'mesh' | 'terminal' {
 	return session.kind;
 }
 

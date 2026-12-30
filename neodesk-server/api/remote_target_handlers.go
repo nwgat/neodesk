@@ -17,8 +17,9 @@ import (
 )
 
 const (
-	remoteTargetProtocolRDP = "rdp"
-	remoteTargetProtocolVNC = "vnc"
+	remoteTargetProtocolRDP   = "rdp"
+	remoteTargetProtocolVNC   = "vnc"
+	remoteTargetProtocolSPICE = "spice"
 )
 
 var remoteTargetFingerprintPattern = regexp.MustCompile(`^[a-f0-9]{32,128}([: -][a-f0-9]{2,})*$`)
@@ -55,8 +56,8 @@ func validateRemoteTargetRequest(body *remoteTargetRequest) error {
 	if body.Name == "" || len(body.Name) > 160 {
 		return fmt.Errorf("name is required and must be at most 160 characters")
 	}
-	if body.Protocol != remoteTargetProtocolRDP && body.Protocol != remoteTargetProtocolVNC {
-		return fmt.Errorf("protocol must be rdp or vnc")
+	if body.Protocol != remoteTargetProtocolRDP && body.Protocol != remoteTargetProtocolVNC && body.Protocol != remoteTargetProtocolSPICE {
+		return fmt.Errorf("protocol must be rdp, vnc, or spice")
 	}
 	if body.Host == "" || len(body.Host) > 253 || strings.ContainsAny(body.Host, "\r\n\t /\\") {
 		return fmt.Errorf("invalid host")

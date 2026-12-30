@@ -642,6 +642,8 @@ export class Viewer {
 				return 'rdp';
 			case 'vnc':
 				return 'vnc';
+			case 'spice':
+				return 'spice';
 			default:
 				return 'screen';
 		}

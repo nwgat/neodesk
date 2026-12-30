@@ -29,7 +29,7 @@ export interface ScreenRecorderOptions extends UploadHooks {
 	/** A recording the server already started (a session that must be recorded) */
 	upload?: RecordingUpload;
 	/** What to start when there is none */
-	start?: { device_id: string; kind: 'screen' | 'rdp' | 'vnc' | 'mesh' };
+	start?: { device_id: string; kind: 'screen' | 'rdp' | 'vnc' | 'spice' | 'mesh' };
 	fps?: number;
 	/** Draw the watermark into the recording (the device's rule has it on) */
 	watermark?: WatermarkInfo | null;

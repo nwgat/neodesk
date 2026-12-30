@@ -16,6 +16,8 @@ export function kindLabel(kind: string): string {
 			return tf('recordings.kind_rdp', 'RDP');
 		case 'vnc':
 			return tf('recordings.kind_vnc', 'VNC');
+		case 'spice':
+			return tf('recordings.kind_spice', 'SPICE');
 		case 'mesh':
 			return tf('recordings.kind_mesh', 'MeshAgent');
 		case 'terminal':

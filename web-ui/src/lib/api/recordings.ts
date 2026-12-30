@@ -42,7 +42,7 @@ const listOf = <S extends v.GenericSchema>(item: S) =>
 
 export type RecordingMode = 'off' | 'on_request' | 'always';
 export type WatermarkSetting = 'on' | 'off' | '';
-export type RecordingKind = 'screen' | 'rdp' | 'vnc' | 'mesh' | 'terminal' | 'client';
+export type RecordingKind = 'screen' | 'rdp' | 'vnc' | 'spice' | 'mesh' | 'terminal' | 'client';
 
 export const Recording = v.looseObject({
 	id: Str,

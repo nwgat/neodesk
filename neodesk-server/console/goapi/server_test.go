@@ -343,7 +343,7 @@ func TestAgainstAPIServer(t *testing.T) {
 		if got := c.GetRemoteTarget(ctx, "rt_nosuch0000"); got != nil {
 			t.Errorf("GetRemoteTarget of an unknown id = %s", toJSON(t, got))
 		}
-		wantJSON(t, "CreateRemoteTarget without a protocol", c.CreateRemoteTarget(ctx, NewObject("name", "x")), `{"success":false,"error":"protocol must be rdp or vnc"}`)
+		wantJSON(t, "CreateRemoteTarget without a protocol", c.CreateRemoteTarget(ctx, NewObject("name", "x")), `{"success":false,"error":"protocol must be rdp, vnc, or spice"}`)
 		wantJSON(t, "TestRemoteTarget without a name", c.TestRemoteTarget(ctx, NewObject()),
 			`{"success":false,"error":"name is required and must be at most 160 characters"}`)
 		const missing = `{"success":false,"error":"remote target not found"}`

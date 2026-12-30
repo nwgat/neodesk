@@ -9,7 +9,7 @@ import { api, Ok, wrapped } from './client.ts';
 
 const enc = encodeURIComponent;
 
-export type RemoteProtocol = 'rdp' | 'vnc';
+export type RemoteProtocol = 'rdp' | 'vnc' | 'spice';
 export type CredentialMode = 'saved' | 'prompt' | 'none';
 export type TlsMode = 'required' | 'preferred' | 'disabled';
 

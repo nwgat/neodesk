@@ -18,7 +18,7 @@
  */
 
 /** The kinds of session the viewer opens */
-export type SessionKind = 'terminal' | 'screen' | 'rdp' | 'vnc' | 'mesh';
+export type SessionKind = 'terminal' | 'screen' | 'rdp' | 'vnc' | 'spice' | 'mesh';
 
 /** One session as the tap knows it */
 export interface TapSession {

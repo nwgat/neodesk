@@ -138,13 +138,13 @@ func (pg *PostgresDB) Migrate() error {
 			value TEXT NOT NULL DEFAULT ''
 		)`,
 
-		// Manually configured RDP/VNC endpoints. Secrets are encrypted by the API
+		// Manually configured RDP/VNC/SPICE endpoints. Secrets are encrypted by the API
 		// layer; this table intentionally stores only ciphertext and metadata.
 		`CREATE TABLE IF NOT EXISTS remote_targets (
 			id TEXT PRIMARY KEY,
 			org_id TEXT NOT NULL DEFAULT '',
 			name TEXT NOT NULL,
-			protocol TEXT NOT NULL CHECK (protocol IN ('rdp', 'vnc')),
+			protocol TEXT NOT NULL CHECK (protocol IN ('rdp', 'vnc', 'spice')),
 			platform TEXT NOT NULL DEFAULT '',
 			host TEXT NOT NULL,
 			port INTEGER NOT NULL,

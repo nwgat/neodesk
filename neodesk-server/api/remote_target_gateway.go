@@ -49,8 +49,12 @@ func (s *Server) handleRemoteTargetTunnel(w http.ResponseWriter, r *http.Request
 		return
 	}
 	// Pin the resolved address for the lifetime of this session to prevent a
-	// DNS-rebinding race between validation and guacd's own connection.
+	// DNS-rebinding race between validation and the backend connection.
 	target.Host = resolvedHost
+	if target.Protocol == remoteTargetProtocolSPICE {
+		s.handleRemoteTargetSPICE(w, r, target, originalHost, resolvedHost, limits)
+		return
+	}
 	if s.cfg == nil || s.cfg.GuacdAddress == "" {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "RDP/VNC gateway is not configured"})
 		return
